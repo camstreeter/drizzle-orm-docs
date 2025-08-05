@@ -10,6 +10,7 @@ import { getContentTree } from "@/utils";
 import type { IHeading } from "@/types";
 import DialectTabs from "./components/DialectTabs.astro";
 import { dialects } from "../data/dialects";
+import SidebarWithAI from "./components/SidebarWithAI.astro";
 
 interface Props {
   customTitle?: string;
@@ -506,9 +507,9 @@ const pageHasDialects = Object.keys(dialects).includes(
         npxSelects.forEach((element) => {
           const lineSpan =
             npxSelectResizer?.querySelector<HTMLSpanElement>(".line span");
-              if(lineSpan) {
-                lineSpan.innerText = packageManagers[packageManagerIndex];
-              }
+          if (lineSpan) {
+            lineSpan.innerText = packageManagers[packageManagerIndex];
+          }
 
           element.value = packageManagerIndex.toString();
           if (npxSelectResizer) {
@@ -548,5 +549,5 @@ const pageHasDialects = Object.keys(dialects).includes(
         padding: 0 !important;
       }
     </style>
-  </body>
+  </body><SidebarWithAI />
 </html>
